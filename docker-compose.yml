@@ -1,0 +1,20 @@
+services:
+  lyra-openclaw-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lyra-openclaw-manager
+    restart: unless-stopped
+    environment:
+      LYRA_HOST: 0.0.0.0
+      LYRA_PORT: 8080
+      OPENCLAW_IMAGE: alpine/openclaw:main
+      OPENCLAW_HOST_PORT_START: 28000
+      OPENCLAW_HOST_PORT_END: 28999
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./runtime:/app/runtime
+      - ./data:/app/data
+      - ./defaults:/app/defaults:ro

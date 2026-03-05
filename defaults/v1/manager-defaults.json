@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "description": "Lyra OpenClaw default bootstrap files",
+  "gateway": {
+    "bind": "lan",
+    "port": 18789
+  },
+  "notes": [
+    "For production onboarding, update user-level OpenClaw auth/config according to official docs."
+  ]
+}

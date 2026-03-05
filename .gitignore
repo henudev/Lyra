@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.idea/
+runtime/users/
+runtime/backups/
+data/instances.json
+.DS_Store

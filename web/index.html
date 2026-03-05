@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lyra OpenClaw Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="hero reveal">
+        <p class="kicker">OpenClaw Multi-Instance Control Plane</p>
+        <h1>用户级容器编排面板</h1>
+        <p class="subtitle">
+          每个用户独立 OpenClaw 容器，首次创建自动继承统一默认配置。
+        </p>
+      </header>
+
+      <section class="panel reveal stagger-1">
+        <div class="panel-title-row">
+          <h2>平台状态</h2>
+          <button id="refresh-all" class="btn ghost">刷新</button>
+        </div>
+        <div class="health-grid" id="health-grid">
+          <div class="health-item">
+            <span>Docker</span>
+            <strong id="health-docker">-</strong>
+          </div>
+          <div class="health-item">
+            <span>默认镜像</span>
+            <strong id="health-image">-</strong>
+          </div>
+          <div class="health-item">
+            <span>默认配置版本</span>
+            <div class="health-version-row">
+              <strong id="health-config">-</strong>
+              <button id="open-config-modal" class="btn ghost small-inline" type="button">管理</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel reveal stagger-2">
+        <h2>创建用户实例</h2>
+        <form id="create-form" class="create-form">
+          <label>
+            用户 ID
+            <input id="user-id" name="userId" placeholder="例如：alice_001" required />
+          </label>
+          <label>
+            配置版本
+            <select id="config-version" name="configVersion"></select>
+          </label>
+          <label>
+            镜像（可选）
+            <input id="image" name="image" placeholder="默认 alpine/openclaw:main" />
+          </label>
+          <button type="submit" class="btn primary">创建实例</button>
+        </form>
+      </section>
+
+      <section class="panel reveal stagger-3">
+        <div class="panel-title-row">
+          <h2>实例列表</h2>
+          <span class="mono" id="instance-count">0 instances</span>
+        </div>
+        <div id="instance-list" class="instance-list"></div>
+      </section>
+    </main>
+
+    <div id="config-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="config-modal-title">
+      <div class="modal-shell">
+        <div class="modal-header">
+          <h2 id="config-modal-title">默认配置管理</h2>
+          <div class="modal-actions">
+            <button id="refresh-configs" class="btn ghost" type="button">刷新历史</button>
+            <button id="close-config-modal" class="btn ghost" type="button">关闭</button>
+          </div>
+        </div>
+        <div class="config-grid">
+          <aside class="config-history">
+            <p class="mono">历史版本</p>
+            <div id="config-history" class="history-list"></div>
+          </aside>
+          <div class="config-editor">
+            <form id="config-editor-form" class="config-editor-form">
+              <div class="editor-meta">
+                <label>
+                  基于版本
+                  <select id="base-version"></select>
+                </label>
+                <label>
+                  保存版本号
+                  <input id="target-version" placeholder="例如：1.0.0" required pattern="\\d+\\.\\d+\\.\\d+" />
+                </label>
+                <label>
+                  编辑文件
+                  <select id="config-file-select"></select>
+                </label>
+                <label>
+                  变更说明
+                  <input id="config-note" placeholder="例如：调整默认 gateway 参数" />
+                </label>
+              </div>
+              <label class="textarea-label">
+                文件内容
+                <textarea id="config-content" spellcheck="false"></textarea>
+              </label>
+              <div class="json-tools">
+                <span id="json-status" class="mono">JSON 状态：待检测</span>
+                <div class="json-tool-actions">
+                  <input id="import-config-file-input" class="hidden-file-input" type="file" accept=".json,.txt,.md,.yaml,.yml,.conf,.ini,.env,text/*,application/json" />
+                  <button id="import-config-file" type="button" class="btn ghost">导入文件</button>
+                  <button id="format-json" type="button" class="btn ghost">格式化 JSON</button>
+                  <button id="toggle-editor-size" type="button" class="btn ghost">全屏编辑</button>
+                </div>
+              </div>
+              <label class="textarea-label">
+                JSON 渲染预览
+                <pre id="config-preview" class="json-preview">暂无内容</pre>
+              </label>
+              <div class="editor-actions">
+                <button type="submit" class="btn primary">保存为新版本</button>
+                <span id="editor-hint" class="mono">保存后自动生成新版本，可在创建实例时选择</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
